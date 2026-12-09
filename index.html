@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171827">
+  <title>MyChat — Conversations, beautifully simple</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="authView" class="auth-screen">
+    <section class="auth-card">
+      <div class="brand-mark"><i data-lucide="messages-square"></i></div>
+      <p class="eyebrow">A calmer space to connect</p>
+      <h1>Good conversations<br><span>start here.</span></h1>
+      <p class="auth-subtitle">Sign in or create an account to continue to MyChat.</p>
+      <div class="auth-tabs">
+        <button class="auth-tab active" id="loginTab">Sign in</button>
+        <button class="auth-tab" id="registerTab">Create account</button>
+      </div>
+      <form id="authForm">
+        <label id="nameField" class="field hidden">Your name<input id="nameInput" autocomplete="name" placeholder="Alex Morgan"></label>
+        <label class="field">Email address<input id="emailInput" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+        <label class="field">Password<input id="passwordInput" type="password" autocomplete="current-password" required minlength="8" placeholder="At least 8 characters"></label>
+        <button class="primary-btn auth-submit" type="submit" id="authSubmit">Sign in <i data-lucide="arrow-right"></i></button>
+        <p id="authError" class="form-error" role="alert"></p>
+      </form>
+      <p class="auth-footnote">Your messages are stored by this app's server.</p>
+    </section>
+    <div class="auth-orbit orbit-one"></div><div class="auth-orbit orbit-two"></div>
+  </main>
+
+  <main id="appView" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <a class="brand" href="#"><span class="brand-mark small"><i data-lucide="messages-square"></i></span><span>MyChat</span></a>
+        <button class="square-btn mobile-close" id="closeSidebar" aria-label="Close chats"><i data-lucide="x"></i></button>
+      </div>
+      <div class="profile-card">
+        <div class="avatar avatar-self" id="selfAvatar">A</div>
+        <div class="profile-copy"><strong id="selfName">Your profile</strong><span><b class="status-dot"></b> Available</span></div>
+        <button class="square-btn" id="logoutBtn" title="Sign out" aria-label="Sign out"><i data-lucide="log-out"></i></button>
+      </div>
+      <div class="section-title"><span>YOUR SPACE</span><button class="square-btn" id="refreshUsers" title="Refresh people"><i data-lucide="refresh-cw"></i></button></div>
+      <label class="search-box"><i data-lucide="search"></i><input id="searchInput" type="search" placeholder="Find a conversation..."></label>
+      <div class="people-heading"><h2>Messages</h2><span id="peopleCount">0 people</span></div>
+      <div id="peopleList" class="people-list"></div>
+      <div class="sidebar-bottom"><div class="mini-note"><i data-lucide="sparkles"></i><span>Make room for meaningful conversations.</span></div><div class="sidebar-version">MYCHAT <span>·</span> PRIVATE SPACE</div></div>
+    </aside>
+
+    <section class="conversation" id="conversation">
+      <header class="chat-header">
+        <button class="square-btn mobile-back" id="backToChats" aria-label="Back to conversations"><i data-lucide="arrow-left"></i></button>
+        <div class="header-person" id="headerPerson">
+          <div class="avatar header-avatar">✦</div>
+          <div><strong>Choose a conversation</strong><span>Connect with someone</span></div>
+        </div>
+        <div class="header-actions"><span class="secure-label"><i data-lucide="shield-check"></i> Your space</span><button class="square-btn" aria-label="More options"><i data-lucide="more-horizontal"></i></button></div>
+      </header>
+
+      <div class="empty-state" id="emptyState">
+        <div class="empty-art">
+          <div class="art-card art-back"><span></span><span></span><span></span></div>
+          <div class="art-card art-front"><div class="art-bubble"><i data-lucide="message-circle"></i></div><span></span><span></span><span class="art-line short"></span></div>
+          <div class="art-spark spark-a">✦</div><div class="art-spark spark-b">✧</div>
+        </div>
+        <p class="eyebrow">WELCOME TO MYCHAT</p>
+        <h1>Every connection<br>has a <span>beginning.</span></h1>
+        <p class="empty-copy">Pick someone from your conversations and start something wonderful. Your next great conversation is one message away.</p>
+        <button class="browse-btn" id="browsePeople">Explore people <i data-lucide="arrow-right"></i></button>
+      </div>
+
+      <section class="message-panel hidden" id="messagePanel">
+        <div class="messages" id="messages"></div>
+        <div class="typing-line hidden" id="typingLine"><span class="typing-dots"><i></i><i></i><i></i></span><span id="typingText">Typing...</span></div>
+        <form class="composer" id="messageForm">
+          <button type="button" class="composer-icon" id="attachBtn" title="Attachments are coming soon"><i data-lucide="paperclip"></i></button>
+          <input id="messageInput" autocomplete="off" maxlength="4000" placeholder="Write something thoughtful...">
+          <button type="button" class="composer-icon emoji-btn" id="emojiBtn" title="Add a smile">☺</button>
+          <button type="submit" class="send-btn" aria-label="Send message"><i data-lucide="arrow-up"></i></button>
+        </form>
+        <p class="composer-hint">Press Enter to send <span>·</span> Keep it kind</p>
+      </section>
+    </section>
+    <div class="mobile-scrim" id="mobileScrim"></div>
+    <div id="toast" class="toast" role="status"></div>
+  </main>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="app.js"></script>
+</body>
+</html>
